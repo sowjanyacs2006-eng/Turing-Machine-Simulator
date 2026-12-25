@@ -1,0 +1,423 @@
+/* General Reset */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'Segoe UI', Arial, sans-serif;
+    background: #f1f5f9;
+    color: #263445;
+    line-height: 1.6;
+}
+
+/* Header */
+header {
+    background: linear-gradient(135deg, #123b52, #087f8c);
+    color: white;
+    text-align: center;
+    padding: 28px 15px;
+}
+
+header h1 {
+    font-size: 30px;
+    margin-bottom: 5px;
+}
+
+header p {
+    font-size: 16px;
+}
+
+/* Main Container */
+.container {
+    width: 92%;
+    max-width: 1100px;
+    margin: 25px auto;
+}
+
+/* Cards */
+.card {
+    background: white;
+    padding: 22px;
+    margin-bottom: 22px;
+    border-radius: 12px;
+    box-shadow: 0 3px 12px rgba(0, 0, 0, 0.07);
+}
+
+.card h2 {
+    color: #123b52;
+    font-size: 21px;
+    margin-bottom: 10px;
+}
+
+.description {
+    color: #64748b;
+    font-size: 14px;
+    margin-bottom: 16px;
+}
+
+/* Input */
+input {
+    width: 100%;
+    padding: 12px;
+    border: 1px solid #cbd5e1;
+    border-radius: 7px;
+    font-size: 16px;
+    outline: none;
+    margin-bottom: 15px;
+}
+
+input:focus {
+    border-color: #087f8c;
+    box-shadow: 0 0 0 2px rgba(8, 127, 140, 0.12);
+}
+
+/* Buttons */
+.button-group {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+    margin-top: 10px;
+}
+
+button {
+    background: #087f8c;
+    color: white;
+    border: none;
+    padding: 10px 17px;
+    border-radius: 6px;
+    font-size: 14px;
+    cursor: pointer;
+    transition: 0.2s;
+}
+
+button:hover:not(:disabled) {
+    background: #075e68;
+}
+
+button:disabled {
+    background: #aab8c2;
+    cursor: not-allowed;
+}
+
+button.secondary {
+    background: #64748b;
+}
+
+button.secondary:hover:not(:disabled) {
+    background: #475569;
+}
+
+/* Error Message */
+.error-message {
+    color: #dc2626;
+    font-size: 14px;
+    margin-top: 8px;
+}
+
+/* Simulation Information */
+.simulation-info {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 12px;
+    margin-top: 20px;
+}
+
+.info-box {
+    background: #f1f5f9;
+    padding: 15px;
+    text-align: center;
+    border-radius: 8px;
+}
+
+.info-box span {
+    display: block;
+    color: #64748b;
+    font-size: 13px;
+}
+
+.info-box strong {
+    display: block;
+    color: #123b52;
+    font-size: 19px;
+    margin-top: 5px;
+}
+
+/* Transition Information */
+.transition-info {
+    background: #ecfeff;
+    border-left: 4px solid #087f8c;
+    padding: 12px;
+    margin-top: 18px;
+    border-radius: 5px;
+    font-size: 14px;
+}
+
+/* Result */
+.result {
+    padding: 12px;
+    margin-top: 15px;
+    border-radius: 6px;
+    background: #f1f5f9;
+    font-weight: bold;
+    text-align: center;
+}
+
+.result.accepted {
+    background: #dcfce7;
+    color: #166534;
+}
+
+.result.rejected {
+    background: #fee2e2;
+    color: #991b1b;
+}
+
+/* Tape */
+.tape-container {
+    display: flex;
+    flex-wrap: nowrap;
+    gap: 7px;
+    padding: 25px 5px 15px;
+    min-height: 80px;
+    align-items: center;
+    overflow-x: auto;
+}
+
+.placeholder {
+    color: #94a3b8;
+    font-size: 14px;
+}
+
+.tape-cell {
+    width: 43px;
+    height: 43px;
+    flex-shrink: 0;
+    border: 2px solid #94a3b8;
+    border-radius: 5px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    background: #f8fafc;
+    font-weight: bold;
+    font-size: 17px;
+    position: relative;
+}
+
+.tape-cell.head {
+    background: #fef3c7;
+    border-color: #d97706;
+    border-width: 3px;
+}
+
+.tape-cell.head::after {
+    content: "HEAD";
+    position: absolute;
+    top: -21px;
+    font-size: 9px;
+    color: #b45309;
+}
+
+/* State Transition Diagram */
+.diagram-container {
+    width: 100%;
+    overflow: hidden;
+    background: #f8fafc;
+    border: 1px solid #e2e8f0;
+    border-radius: 9px;
+    padding: 12px;
+}
+
+#transitionDiagram {
+    display: block;
+    width: 100%;
+    max-width: 760px;
+    height: auto;
+    margin: 0 auto;
+}
+
+/* Normal States */
+.diagram-state circle {
+    fill: #142d49;
+    stroke: #10243b;
+    stroke-width: 2.5;
+    transition: fill 0.2s, stroke 0.2s;
+}
+
+.diagram-state text {
+    fill: white;
+    font-size: 23px;
+    font-weight: bold;
+    text-anchor: middle;
+    dominant-baseline: middle;
+    pointer-events: none;
+}
+
+/* Visited State */
+.diagram-state.visited circle {
+    fill: #0f766e;
+    stroke: #115e59;
+}
+
+/* Current State */
+.diagram-state.active circle {
+    fill: #d99132;
+    stroke: #a96920;
+    stroke-width: 3.5;
+}
+
+/* Final State */
+.diagram-state.final-state circle {
+    fill: #155e69;
+    stroke: #104650;
+}
+
+.diagram-state .final-inner-circle {
+    fill: none;
+    stroke: #a5d8dd;
+    stroke-width: 2;
+}
+
+.diagram-state .final-label {
+    font-size: 10px;
+}
+
+.diagram-state.accepted circle {
+    fill: #15803d;
+    stroke: #166534;
+}
+
+.diagram-state.accepted .final-inner-circle {
+    fill: none;
+    stroke: white;
+}
+
+/* Diagram Arrows */
+.diagram-edge {
+    fill: none;
+    stroke: #334155;
+    stroke-width: 2.5;
+    marker-end: url(#arrow);
+}
+
+.diagram-edge.visited {
+    stroke: #0f766e;
+    stroke-width: 3.5;
+}
+
+.diagram-edge.current-path {
+    stroke: #d97706;
+    stroke-width: 4;
+}
+
+/* Transition Labels */
+.diagram-edge-label {
+    fill: #263445;
+    font-size: 15px;
+    font-weight: 600;
+    text-anchor: middle;
+    paint-order: stroke;
+    stroke: #f8fafc;
+    stroke-width: 4px;
+    stroke-linejoin: round;
+}
+
+.note {
+    color: #64748b;
+    font-size: 12px;
+    margin-top: 12px;
+    text-align: center;
+}
+
+/* Test Case Table */
+.table-container {
+    width: 100%;
+    overflow-x: auto;
+    margin-top: 18px;
+}
+
+table {
+    width: 100%;
+    border-collapse: collapse;
+    min-width: 650px;
+}
+
+th,
+td {
+    padding: 11px;
+    border: 1px solid #e2e8f0;
+    text-align: center;
+    font-size: 13px;
+}
+
+th {
+    background: #123b52;
+    color: white;
+}
+
+tr:nth-child(even) {
+    background: #f8fafc;
+}
+
+.pass {
+    color: #15803d;
+    font-weight: bold;
+}
+
+.fail {
+    color: #dc2626;
+    font-weight: bold;
+}
+
+/* Footer */
+footer {
+    text-align: center;
+    background: #087f8c;
+    color: white;
+    padding: 16px;
+    font-size: 13px;
+    margin-top: 30px;
+}
+
+/* Mobile Responsive */
+@media (max-width: 600px) {
+    header h1 {
+        font-size: 23px;
+    }
+
+    .container {
+        width: 95%;
+    }
+
+    .card {
+        padding: 15px;
+    }
+
+    .card h2 {
+        font-size: 18px;
+    }
+
+    .simulation-info {
+        grid-template-columns: 1fr;
+    }
+
+    .button-group button {
+        flex: 1 1 40%;
+    }
+
+    .tape-cell {
+        width: 36px;
+        height: 36px;
+        font-size: 15px;
+    }
+
+    .diagram-container {
+        padding: 3px;
+        overflow-x: auto;
+    }
+
+    #transitionDiagram {
+        min-width: 480px;
+    }
+}

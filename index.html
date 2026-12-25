@@ -1,0 +1,304 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1.0">
+    <title>Turing Machine Simulator</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+<header>
+    <h1>Turing Machine Simulator</h1>
+    <p>Equal Number of Zeros and Ones Recognition</p>
+</header>
+
+<main class="container">
+
+    <!-- Input Section -->
+    <section class="card">
+        <h2>1. Enter Binary String</h2>
+
+        <p class="description">
+            Enter a binary string containing only 0 and 1.
+            The Turing Machine checks whether the number of zeros
+            is equal to the number of ones.
+        </p>
+
+        <input type="text"
+               id="binaryInput"
+               placeholder="Example: 0011"
+               autocomplete="off">
+
+        <div class="button-group">
+            <button id="startBtn">Start Simulation</button>
+            <button id="resetBtn" class="secondary">Reset</button>
+        </div>
+
+        <p id="inputError" class="error-message"></p>
+    </section>
+
+    <!-- Simulation Controls -->
+    <section class="card">
+        <h2>2. Simulation Controls</h2>
+
+        <div class="button-group">
+            <button id="previousBtn" disabled>Previous</button>
+            <button id="nextBtn" disabled>Next</button>
+            <button id="autoBtn" disabled>Auto Run</button>
+            <button id="pauseBtn" disabled>Pause</button>
+        </div>
+
+        <div class="simulation-info">
+            <div class="info-box">
+                <span>Current State</span>
+                <strong id="currentState">-</strong>
+            </div>
+
+            <div class="info-box">
+                <span>Step Number</span>
+                <strong id="stepNumber">0</strong>
+            </div>
+
+            <div class="info-box">
+                <span>Head Position</span>
+                <strong id="headPosition">-</strong>
+            </div>
+        </div>
+
+        <p id="transitionInfo" class="transition-info">
+            Start the simulation to see transitions.
+        </p>
+
+        <div id="result" class="result">
+            Waiting for input...
+        </div>
+    </section>
+
+    <!-- Tape Section -->
+    <section class="card">
+        <h2>3. Turing Machine Tape</h2>
+
+        <p class="description">
+            The tape displays the current symbols.
+            The highlighted cell represents the tape head position.
+        </p>
+
+        <div id="tapeContainer" class="tape-container">
+            <p class="placeholder">
+                Tape will appear after starting the simulation.
+            </p>
+        </div>
+    </section>
+
+    <!-- State Transition Diagram -->
+    <section class="card">
+        <h2>4. Turing Machine State Transition Diagram</h2>
+
+        <p class="description">
+            The diagram highlights the current state and the
+            transitions followed by the input string.
+        </p>
+
+        <div class="diagram-container">
+            <svg id="transitionDiagram"
+                 viewBox="0 0 760 520"
+                 xmlns="http://www.w3.org/2000/svg"
+                 role="img"
+                 aria-label="Turing machine state transition diagram">
+
+                <defs>
+                    <marker id="arrow"
+                            markerWidth="10"
+                            markerHeight="10"
+                            refX="9"
+                            refY="5"
+                            orient="auto">
+                        <path d="M0 0 L10 5 L0 10 Z"
+                              fill="#334155"/>
+                    </marker>
+                </defs>
+
+                <!-- Start Arrow -->
+                <path class="diagram-edge"
+                      d="M95 100 L282 100"/>
+                <text class="diagram-edge-label"
+                      x="175" y="84">START</text>
+
+                <!-- q0 Self Loop -->
+                <path class="diagram-edge"
+                      data-edge="q0-q0"
+                      d="M300 70 C260 5 400 5 360 70"/>
+                <text class="diagram-edge-label"
+                      x="330" y="19">
+                    X/X, R; Y/Y, R
+                </text>
+
+                <!-- q0 to qf -->
+                <path class="diagram-edge"
+                      data-edge="q0-qf"
+                      d="M375 100 L597 100"/>
+                <text class="diagram-edge-label"
+                      x="486" y="85">B/B, S</text>
+
+                <!-- q0 to q2 -->
+                <path class="diagram-edge"
+                      data-edge="q0-q2"
+                      d="M295 128 L163 236"/>
+                <text class="diagram-edge-label"
+                      x="208" y="166">1/Y, R</text>
+
+                <!-- q0 to q1 -->
+                <path class="diagram-edge"
+                      data-edge="q0-q1"
+                      d="M365 128 L497 236"/>
+                <text class="diagram-edge-label"
+                      x="455" y="166">0/X, R</text>
+
+                <!-- q2 Self Loop -->
+                <path class="diagram-edge"
+                      data-edge="q2-q2"
+                      d="M98 237 C30 195 30 325 98 283"/>
+                <text class="diagram-edge-label"
+                      x="43" y="232">1/1, R</text>
+                <text class="diagram-edge-label"
+                      x="43" y="251">X/X, R</text>
+                <text class="diagram-edge-label"
+                      x="43" y="270">Y/Y, R</text>
+
+                <!-- q1 Self Loop -->
+                <path class="diagram-edge"
+                      data-edge="q1-q1"
+                      d="M562 237 C630 195 630 325 562 283"/>
+                <text class="diagram-edge-label"
+                      x="665" y="232">0/0, R</text>
+                <text class="diagram-edge-label"
+                      x="665" y="251">X/X, R</text>
+                <text class="diagram-edge-label"
+                      x="665" y="270">Y/Y, R</text>
+
+                <!-- q2 to q3 -->
+                <path class="diagram-edge"
+                      data-edge="q2-q3"
+                      d="M164 281 L296 378"/>
+                <text class="diagram-edge-label"
+                      x="207" y="344">0/X, L</text>
+
+                <!-- q1 to q3 -->
+                <path class="diagram-edge"
+                      data-edge="q1-q3"
+                      d="M496 281 L364 378"/>
+                <text class="diagram-edge-label"
+                      x="455" y="344">1/Y, L</text>
+
+                <!-- q3 to q0 -->
+                <path class="diagram-edge"
+                      data-edge="q3-q0"
+                      d="M330 360 L330 145"/>
+                <text class="diagram-edge-label"
+                      x="365" y="257">B/B, R</text>
+
+                <!-- q3 Self Loop -->
+                <path class="diagram-edge"
+                      data-edge="q3-q3"
+                      d="M302 429 C260 490 400 490 358 429"/>
+                <text class="diagram-edge-label"
+                      x="330" y="502">
+                    0/0, L; 1/1, L; X/X, L; Y/Y, L
+                </text>
+
+                <!-- State q0 -->
+                <g class="diagram-state" data-state="q0">
+                    <circle cx="330" cy="100" r="45"/>
+                    <text x="330" y="100">q0</text>
+                </g>
+
+                <!-- State q2 -->
+                <g class="diagram-state" data-state="q2">
+                    <circle cx="130" cy="260" r="40"/>
+                    <text x="130" y="260">q2</text>
+                </g>
+
+                <!-- State q1 -->
+                <g class="diagram-state" data-state="q1">
+                    <circle cx="530" cy="260" r="40"/>
+                    <text x="530" y="260">q1</text>
+                </g>
+
+                <!-- State q3 -->
+                <g class="diagram-state" data-state="q3">
+                    <circle cx="330" cy="400" r="40"/>
+                    <text x="330" y="400">q3</text>
+                </g>
+
+                <!-- Final State qf -->
+                <g class="diagram-state final-state"
+                   data-state="qf">
+                    <circle cx="640" cy="100" r="43"/>
+                    <circle class="final-inner-circle"
+                            cx="640" cy="100" r="36"/>
+                    <text x="640" y="93">qf</text>
+                    <text class="final-label"
+                          x="640" y="116">FINAL</text>
+                </g>
+
+            </svg>
+        </div>
+
+        <p class="note">
+            Orange: Current State |
+            Green: Accepted |
+            Teal: Visited State
+        </p>
+    </section>
+
+    <!-- Test Cases -->
+    <section class="card">
+        <h2>5. Input-Based Test Cases</h2>
+
+        <p class="description">
+            Test cases are generated using the input entered above.
+            The simulator checks the original input and related
+            variations to demonstrate the machine's behaviour.
+        </p>
+
+        <button id="testCasesBtn" disabled>
+            Generate Test Cases
+        </button>
+
+        <div class="table-container">
+            <table>
+                <thead>
+                    <tr>
+                        <th>Test Case</th>
+                        <th>Input</th>
+                        <th>Number of 0s</th>
+                        <th>Number of 1s</th>
+                        <th>Expected Result</th>
+                        <th>Actual Result</th>
+                    </tr>
+                </thead>
+
+                <tbody id="testCaseResults">
+                    <tr>
+                        <td colspan="6">
+                            Enter an input and start the simulation.
+                        </td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+    </section>
+
+</main>
+
+<footer>
+    <p>Turing Machine Simulator | Theory of Computation</p>
+</footer>
+
+<script src="script.js"></script>
+
+</body>
+</html>
